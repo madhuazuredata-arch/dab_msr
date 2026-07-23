@@ -1,0 +1,26 @@
+bundle:
+  name: dev-databricks
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Catalog name
+  schema:
+    description: Schema name
+  job_name:
+    description: Job name
+
+targets:
+  prod:
+    mode: production
+
+    workspace:
+      host: https://adb-7405611261681072.12.azuredatabricks.net
+      root_path: /Workspace/Shared/bundles/dev-databricks
+
+    variables:
+      catalog: qa
+      schema: testschemaqa
+      job_name: ymltestjob-prod
